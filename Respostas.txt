@@ -1,0 +1,120 @@
+🏆 DESAFIO 1 - Verificador de Aprovação (Versão Didática)
+
+<script>
+    let media = 8;
+    document.getElementById("mediaInfo").textContent = media;
+
+    let resultado = document.getElementById("resultado");
+
+    if (media >= 7) {
+        resultado.textContent = "✅ Aprovado";
+        resultado.className = "resultado aprovado";
+    } else {
+        resultado.textContent = "❌ Reprovado";
+        resultado.className = "resultado reprovado";
+    }
+</script>
+
+
+
+
+
+
+
+
+
+🏆 DESAFIO 2 - Classificador de Notas (Versão Didática)
+
+<script>
+    let nota = 6;
+    document.getElementById("notaInfo").textContent = nota;
+
+    let classDiv = document.getElementById("classificacao");
+
+    if (nota >= 9) {
+        classDiv.textContent = "🌟 Excelente";
+        classDiv.className = "classificacao excelente";
+    } else if (nota >= 7) {
+        classDiv.textContent = "✅ Bom";
+        classDiv.className = "classificacao bom";
+    } else if (nota >= 5) {
+        classDiv.textContent = "📚 Regular";
+        classDiv.className = "classificacao regular";
+    } else {
+        classDiv.textContent = "❌ Insuficiente";
+        classDiv.className = "classificacao insuficiente";
+    }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+🏆 DESAFIO 3 - Verificador de Acesso (Versão Didática)
+
+<script>
+    let idade = 18;
+    let temCarteira = true;
+
+    document.getElementById("idadeInfo").textContent = idade;
+    document.getElementById("carteiraInfo").textContent = temCarteira ? "Sim" : "Não";
+
+    let resultado = document.getElementById("resultadoAcesso");
+
+    let podeDirigir = idade >= 18 && temCarteira;
+
+    if (podeDirigir) {
+        resultado.className = "resultado liberado";
+    } else {
+        resultado.className = "resultado bloqueado";
+    }
+</script>
+
+
+
+
+
+
+
+🏆 DESAFIO 4 - Calculadora de IMC (Versão Didática)
+<script>
+    let peso = 85;
+    let altura = 1.72;
+
+    document.getElementById("pesoInfo").textContent = peso;
+    document.getElementById("alturaInfo").textContent = altura;
+
+    let imcElemento = document.getElementById("imcValor");
+    let barra = document.getElementById("barra");
+    let classDiv = document.getElementById("classificacao");
+
+    let imc = peso / (altura * altura);
+    imcElemento.textContent = imc.toFixed(2);
+
+    if (imc < 18.5) {
+        barra.className = "barra abaixo-peso";
+        classDiv.textContent = "Abaixo do peso";
+        classDiv.className = "classificacao abaixo-peso";
+    } else if (imc < 25) {
+        barra.className = "barra normal";
+        classDiv.textContent = "Peso normal";
+        classDiv.className = "classificacao normal";
+    } else if (imc < 30) {
+        barra.className = "barra sobrepeso";
+        classDiv.textContent = "Sobrepeso";
+        classDiv.className = "classificacao sobrepeso";
+    } else {
+        barra.className = "barra obesidade";
+        classDiv.textContent = "Obesidade";
+        classDiv.className = "classificacao obesidade";
+    }
+</script>
+
