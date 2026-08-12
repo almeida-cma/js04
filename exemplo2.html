@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Exemplo + Atividades - Verificador de Aprovação</title>
+    <style>
+        /* ============================================================
+           ESTILOS GERAIS
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ============================================================
+           HEADER
+           ============================================================ */
+        .header {
+            background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #1a1a2e;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .badge {
+            background: rgba(0,0,0,0.1);
+            padding: 5px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* ============================================================
+           CARDS
+           ============================================================ */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: #f7971e;
+            margin-bottom: 15px;
+            border-left: 5px solid #f7971e;
+            padding-left: 15px;
+            font-size: 1.4rem;
+        }
+
+        .card h3 {
+            color: #b8860b;
+            margin: 18px 0 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .card h4 {
+            color: #2c3e50;
+            margin: 12px 0 6px 0;
+            font-size: 0.95rem;
+        }
+
+        .card p {
+            color: #2c3e50;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .card ul, .card ol {
+            color: #2c3e50;
+            line-height: 1.7;
+            margin: 8px 0 12px 25px;
+        }
+
+        .card li {
+            margin-bottom: 4px;
+        }
+
+        /* ============================================================
+           DESTAQUES
+           ============================================================ */
+        .highlight-box {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin: 8px 0;
+        }
+
+        .highlight-box.yellow {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+        }
+
+        .highlight-box.blue {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .highlight-box.green {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+
+        .highlight-box.purple {
+            background: #e8d5f5;
+            border-left: 4px solid #6f42c1;
+        }
+
+        .highlight-box.orange {
+            background: #ffe5cc;
+            border-left: 4px solid #fd7e14;
+        }
+
+        .highlight-box.tip {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+        }
+
+        /* ============================================================
+           CONEXÃO HTML + CSS + JS
+           ============================================================ */
+        .conexao-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+            border: 2px solid #dee2e6;
+        }
+
+        .conexao-box .html-css-js {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin: 8px 0;
+        }
+
+        .conexao-box .html-css-js .parte {
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .conexao-box .html-css-js .html {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+        }
+
+        .conexao-box .html-css-js .css {
+            background: #d1ecf1;
+            border: 2px solid #17a2b8;
+        }
+
+        .conexao-box .html-css-js .js {
+            background: #d4edda;
+            border: 2px solid #28a745;
+        }
+
+        .conexao-box .html-css-js .parte h4 {
+            margin-bottom: 4px;
+        }
+
+        .conexao-box .html-css-js .parte p {
+            font-size: 0.85rem;
+            margin-bottom: 0;
+        }
+
+        .conexao-box .html-css-js .parte code {
+            background: rgba(0,0,0,0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .conexao-box .setas {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 1.5rem;
+            color: #6c757d;
+            margin: 8px 0;
+        }
+
+        .conexao-box .setas span {
+            color: #f7971e;
+        }
+
+        .conexao-box .exemplo-conexao {
+            background: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            border: 1px solid #dee2e6;
+            margin-top: 8px;
+        }
+
+        .conexao-box .exemplo-conexao .html-tag { color: #dc3545; }
+        .conexao-box .exemplo-conexao .html-attr { color: #28a745; }
+        .conexao-box .exemplo-conexao .html-value { color: #f7971e; }
+        .conexao-box .exemplo-conexao .css-selector { color: #d63384; }
+        .conexao-box .exemplo-conexao .css-prop { color: #007bff; }
+        .conexao-box .exemplo-conexao .css-value { color: #28a745; }
+        .conexao-box .exemplo-conexao .js-keyword { color: #d63384; }
+        .conexao-box .exemplo-conexao .js-string { color: #28a745; }
+        .conexao-box .exemplo-conexao .js-function { color: #007bff; }
+        .conexao-box .exemplo-conexao .js-code { color: #6f42c1; }
+
+        .conexao-box .exemplo-conexao .destaque-html {
+            background: rgba(255, 193, 7, 0.15);
+            padding: 2px 6px;
+            border-radius: 4px;
+            border-left: 3px solid #ffc107;
+        }
+
+        .conexao-box .exemplo-conexao .destaque-css {
+            background: rgba(23, 162, 184, 0.15);
+            padding: 2px 6px;
+            border-radius: 4px;
+            border-left: 3px solid #17a2b8;
+        }
+
+        .conexao-box .exemplo-conexao .destaque-js {
+            background: rgba(40, 167, 69, 0.15);
+            padding: 2px 6px;
+            border-radius: 4px;
+            border-left: 3px solid #28a745;
+        }
+
+        /* ============================================================
+           DEMONSTRAÇÃO DO EXEMPLO
+           ============================================================ */
+        .demo-exemplo {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 15px 0;
+            border: 2px solid #dee2e6;
+            text-align: center;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .demo-exemplo input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 2px solid #dee2e6;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: all 0.3s;
+        }
+
+        .demo-exemplo input:focus {
+            outline: none;
+            border-color: #f7971e;
+            box-shadow: 0 0 0 3px rgba(247, 151, 30, 0.2);
+        }
+
+        .demo-exemplo button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: none;
+            background: #ff8c69;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .demo-exemplo button:hover {
+            background: #e67a5a;
+            transform: scale(1.02);
+        }
+
+        .demo-exemplo #resultado {
+            margin-top: 14px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            min-height: 30px;
+        }
+
+        /* ============================================================
+           CÓDIGO COM BOTÕES
+           ============================================================ */
+        .code-wrapper {
+            position: relative;
+            margin: 10px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #dee2e6;
+        }
+
+        .code-wrapper .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #e9ecef;
+            padding: 6px 14px;
+            border-bottom: 1px solid #dee2e6;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .code-wrapper .code-header .code-title {
+            color: #495057;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .code-wrapper .code-header .code-actions {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .code-wrapper .code-header .code-actions button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 4px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .code-wrapper .code-header .code-actions button:hover {
+            background: #218838;
+            transform: scale(1.02);
+        }
+
+        .code-block {
+            background: #f0f0f0;
+            color: #1a1a2e;
+            padding: 15px 18px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            line-height: 1.8;
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .code-block .comment { color: #6c757d; font-style: italic; }
+        .code-block .keyword { color: #d63384; font-weight: bold; }
+        .code-block .string { color: #28a745; }
+        .code-block .function { color: #007bff; }
+        .code-block .variable { color: #6f42c1; }
+        .code-block .number { color: #fd7e14; }
+        .code-block .operator { color: #dc3545; }
+        .code-block .tag { color: #dc3545; }
+        .code-block .attribute { color: #28a745; }
+        .code-block .selector { color: #d63384; }
+        .code-block .property { color: #007bff; }
+        .code-block .value { color: #28a745; }
+
+        .copy-feedback {
+            position: absolute;
+            top: 38px;
+            right: 12px;
+            background: #28a745;
+            color: white;
+            padding: 3px 12px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .copy-feedback.show {
+            opacity: 1;
+        }
+
+        /* ============================================================
+           ATIVIDADES (QUESTÕES)
+           ============================================================ */
+        .question {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-bottom: 15px;
+            border-left: 4px solid #f7971e;
+        }
+
+        .question.true-false {
+            border-left-color: #17a2b8;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #f7971e;
+            color: #1a1a2e;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .question-text code {
+            background: #e9ecef;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        .question-text .codigo-exemplo {
+            background: #f0f0f0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            margin: 8px 0;
+            width: 100%;
+            border: 1px solid #dee2e6;
+            line-height: 1.8;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .options.true-false {
+            grid-template-columns: 1fr 1fr;
+            max-width: 300px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .option:hover:not(.disabled) {
+            border-color: #f7971e;
+            background: #fff8f0;
+        }
+
+        .option input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .option label {
+            font-size: 14px;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .option.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        .option.wrong {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .option.disabled {
+            opacity: 0.7;
+            cursor: default;
+        }
+
+        .option.disabled:hover {
+            border-color: #e9ecef;
+            background: white;
+        }
+
+        /* ============================================================
+           BOTÕES
+           ============================================================ */
+        .btn {
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            color: #1a1a2e;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            margin: 5px;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(247,151,30,0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        /* ============================================================
+           RESULTADO DO QUIZ
+           ============================================================ */
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            border: 3px solid #f7971e;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #f7971e;
+        }
+
+        .feedback-item {
+            padding: 6px 0;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .feedback-item.correct {
+            color: #28a745;
+        }
+
+        .feedback-item.wrong {
+            color: #dc3545;
+        }
+
+        .feedback-item .explicacao {
+            color: #6c757d;
+            font-size: 0.85rem;
+            margin-left: 30px;
+            font-style: italic;
+        }
+
+        /* ============================================================
+           ENTREGA
+           ============================================================ */
+        .entrega-box {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+            border: 3px solid #28a745;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .entrega-box .icone-grande {
+            font-size: 3rem;
+        }
+
+        .entrega-box h3 {
+            color: #1e7e34;
+            margin: 10px 0;
+        }
+
+        .entrega-box .link-github {
+            display: inline-block;
+            background: #24292e;
+            color: white;
+            padding: 10px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 10px 0;
+            transition: all 0.3s;
+        }
+
+        .entrega-box .link-github:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255,255,255,0.7);
+            font-size: 12px;
+        }
+
+        .btn-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #f7971e;
+            color: #1a1a2e;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-top:hover {
+            transform: scale(1.05);
+        }
+
+        /* ============================================================
+           RESPONSIVO
+           ============================================================ */
+        @media (max-width: 768px) {
+            .card { padding: 18px; }
+            .header h1 { font-size: 1.5rem; }
+            .header { padding: 20px; }
+            .options { grid-template-columns: 1fr; }
+            .options.true-false { grid-template-columns: 1fr 1fr; }
+            .conexao-box .html-css-js { grid-template-columns: 1fr; }
+            .conexao-box .setas { flex-direction: column; align-items: center; gap: 4px; }
+            .code-block { font-size: 0.7rem; padding: 12px; max-height: 350px; }
+            .code-wrapper .code-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .code-wrapper .code-header .code-actions {
+                justify-content: center;
+            }
+            .demo-exemplo { max-width: 100%; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 10px; }
+            .header h1 { font-size: 1.2rem; }
+            .badge { font-size: 0.65rem; padding: 3px 10px; }
+            .code-block { font-size: 0.6rem; padding: 10px; max-height: 250px; }
+            .options.true-false { grid-template-columns: 1fr; }
+            .question-text .codigo-exemplo { font-size: 0.65rem; padding: 6px 10px; }
+            .conexao-box .exemplo-conexao { font-size: 0.75rem; }
+            .demo-exemplo input, .demo-exemplo button { font-size: 0.9rem; }
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            .card { break-inside: avoid; page-break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+            .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .option.correct { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .option.wrong { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .result-box { border: 2px solid #f7971e !important; }
+            body { background: white !important; padding: 10px !important; }
+            .container { max-width: 100% !important; }
+            .btn-top { display: none !important; }
+            .conexao-box { border: 1px solid #ddd; }
+            .conexao-box .html-css-js .parte { border: 1px solid #ddd; }
+            .code-block { background: #f5f5f5; color: #1a1a2e; }
+            .code-block .comment { color: #6c757d; }
+            .code-block .keyword { color: #d63384; }
+            .code-block .string { color: #28a745; }
+            .code-block .function { color: #007bff; }
+            .code-block .variable { color: #6f42c1; }
+            .code-block .number { color: #fd7e14; }
+            .code-block .operator { color: #dc3545; }
+            .code-block .tag { color: #dc3545; }
+            .code-block .attribute { color: #28a745; }
+            .code-block .selector { color: #d63384; }
+            .code-block .property { color: #007bff; }
+            .code-block .value { color: #28a745; }
+            .code-wrapper .code-header .code-actions button { display: none !important; }
+            .code-wrapper .code-header .code-title { color: #333; }
+            .demo-exemplo { border: 1px solid #ddd; }
+            .entrega-box { border: 2px solid #28a745 !important; }
+            .entrega-box .link-github { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ============================================================
+        HEADER
+        ============================================================ -->
+        <div class="header">
+            <h1>📚 Verificador de Aprovação</h1>
+            <p>Exemplo prático + Conexões HTML/CSS/JS + Atividades</p>
+            <div class="badge-group">
+                <span class="badge">📖 Explicação didática</span>
+                <span class="badge">🔗 HTML + CSS + JS</span>
+                <span class="badge">📝 10 questões</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        DEMONSTRAÇÃO DO EXEMPLO
+        ============================================================ -->
+        <div class="card">
+            <h2>🎯 Exemplo: Verificador de Aprovação</h2>
+
+            <div class="demo-exemplo">
+                <h3 style="color:#1a1a2e; margin-bottom:10px;">Verificar Aprovação</h3>
+                <input type="number" id="media" placeholder="Digite a média" min="0" max="10" step="0.1">
+                <button onclick="verificar()">Verificar</button>
+                <p id="resultado"></p>
+            </div>
+
+            <div class="highlight-box yellow">
+                💡 <strong>Como usar:</strong> Digite uma média no campo e clique em "Verificar". O sistema dirá se o aluno foi <strong>Aprovado</strong>, está em <strong>Recuperação</strong> ou foi <strong>Reprovado</strong>.
+            </div>
+        </div>
+
+        <!-- ============================================================
+        CONEXÃO HTML + CSS + JS
+        ============================================================ -->
+        <div class="card">
+            <h2>🔗 Como HTML, CSS e JS se conectam?</h2>
+
+            <div class="conexao-box">
+                <h3 style="color: #b8860b; margin-bottom: 8px;">A Tríade da Web</h3>
+
+                <div class="html-css-js">
+                    <div class="parte html">
+                        <h4 style="color: #b8860b;">🏗️ HTML</h4>
+                        <p><strong>Estrutura</strong> da página</p>
+                        <p>Define <strong>o que</strong> será exibido</p>
+                        <p>🔑 <code>id="media"</code> → conecta com JS</p>
+                        <p>🔑 <code>id="resultado"</code> → conecta com CSS e JS</p>
+                        <p>⚡ <code>onclick="verificar()"</code> → conecta com JS</p>
+                    </div>
+                    <div class="parte css">
+                        <h4 style="color: #138496;">🎨 CSS</h4>
+                        <p><strong>Aparência</strong> da página</p>
+                        <p>Define <strong>como</strong> será exibido</p>
+                        <p>🎯 <code>#resultado { color: green; }</code></p>
+                        <p>🎯 Estilos do card, input e botão</p>
+                    </div>
+                    <div class="parte js">
+                        <h4 style="color: #1e7e34;">⚡ JavaScript</h4>
+                        <p><strong>Comportamento</strong> da página</p>
+                        <p>Define <strong>o que acontece</strong></p>
+                        <p>🔌 <code>getElementById("media")</code> → lê o valor</p>
+                        <p>🔌 <code>getElementById("resultado")</code> → altera texto e cor</p>
+                    </div>
+                </div>
+
+                <div class="setas">
+                    <span>HTML</span> <span>⬇️ ⬆️</span> <span>CSS</span> <span>⬇️ ⬆️</span> <span>JavaScript</span>
+                </div>
+
+                <div class="exemplo-conexao">
+                    <span class="comment">// EXEMPLO PRÁTICO DA CONEXÃO</span>
+
+                    <span class="destaque-html"><span class="html-tag">&lt;input</span> <span class="html-attr">type</span>=<span class="html-value">"number"</span> <span class="html-attr">id</span>=<span class="html-value">"media"</span><span class="html-tag">&gt;</span></span>
+                    <span style="color:#6c757d;"> ← HTML: input com ID media</span>
+
+                    <span class="destaque-html"><span class="html-tag">&lt;p</span> <span class="html-attr">id</span>=<span class="html-value">"resultado"</span><span class="html-tag">&gt;</span><span class="html-tag">&lt;/p&gt;</span></span>
+                    <span style="color:#6c757d;"> ← HTML: parágrafo com ID resultado</span>
+
+                    <span class="destaque-css"><span class="css-selector">#resultado</span> { <span class="css-prop">font-weight</span>: <span class="css-value">bold</span>; }</span>
+                    <span style="color:#6c757d;"> ← CSS: estiliza #resultado</span>
+
+                    <span class="destaque-js"><span class="js-keyword">let</span> media <span class="js-code">=</span> <span class="js-function">document</span>.<span class="js-function">getElementById</span>(<span class="js-string">"media"</span>).<span class="js-code">value</span>;</span>
+                    <span style="color:#6c757d;"> ← JS: lê o valor do input</span>
+
+                    <span class="destaque-js"><span class="js-keyword">let</span> resultado <span class="js-code">=</span> <span class="js-function">document</span>.<span class="js-function">getElementById</span>(<span class="js-string">"resultado"</span>);</span>
+                    <span style="color:#6c757d;"> ← JS: busca o elemento</span>
+
+                    <span class="destaque-js">resultado.<span class="js-code">textContent</span> <span class="js-code">=</span> <span class="js-string">"Aluno Aprovado"</span>;</span>
+                    <span style="color:#6c757d;"> ← JS: altera o texto</span>
+
+                    <span class="destaque-js">resultado.<span class="js-code">style</span>.<span class="js-code">color</span> <span class="js-code">=</span> <span class="js-string">"green"</span>;</span>
+                    <span style="color:#6c757d;"> ← JS: altera a cor (CSS)</span>
+                </div>
+
+                <div class="highlight-box yellow" style="margin-top: 10px;">
+                    💡 <strong>O ID é a chave!</strong> O <code>id="media"</code> e <code>id="resultado"</code> no HTML conectam com o JS via <code>getElementById()</code>. O JS altera o <code>textContent</code> e o <code>style.color</code> do elemento.
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        FLUXO DA LÓGICA
+        ============================================================ -->
+        <div class="card">
+            <h2>📊 Fluxo da Lógica de Aprovação</h2>
+
+            <div style="background:#f8f9fa; border-radius:12px; padding:16px; border:1px solid #dee2e6;">
+                <div style="font-family: monospace; font-size:0.9rem; line-height:2;">
+                    <span style="color:#d63384; font-weight:bold;">if</span> (media <span style="color:#dc3545;">>=</span> <span style="color:#fd7e14;">7</span>) → <span style="color:#28a745;">"Aluno Aprovado"</span> + cor <span style="color:#28a745;">verde</span><br>
+                    <span style="color:#d63384; font-weight:bold;">else if</span> (media <span style="color:#dc3545;">></span> <span style="color:#fd7e14;">4</span> <span style="color:#dc3545;">&&</span> media <span style="color:#dc3545;"><=</span> <span style="color:#fd7e14;">6</span>) → <span style="color:#f7971e;">"Aluno em Recuperação"</span> + cor <span style="color:#f7971e;">laranja</span><br>
+                    <span style="color:#d63384; font-weight:bold;">else</span> → <span style="color:#dc3545;">"Aluno Reprovado"</span> + cor <span style="color:#dc3545;">vermelha</span>
+                </div>
+            </div>
+
+            <div class="highlight-box green" style="margin-top: 10px;">
+                💡 <strong>Como funciona a lógica:</strong> A primeira condição verdadeira é executada. Por exemplo, se media = 8, a condição <code>media >= 7</code> é verdadeira, então exibe "Aluno Aprovado" e para por ali.
+            </div>
+        </div>
+
+        <!-- ============================================================
+        CÓDIGO COMPLETO
+        ============================================================ -->
+        <div class="card">
+            <h2>✏️ Código Completo do Exemplo</h2>
+
+            <div class="code-wrapper">
+                <div class="code-header">
+                    <span class="code-title">📄 verificador-aprovacao.html</span>
+                    <div class="code-actions">
+                        <button class="copy-btn" onclick="copiarCodigo(this, 'codigo-exemplo')">📋 Copiar</button>
+                    </div>
+                </div>
+                <div class="code-block" id="codigo-exemplo">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Verificador de Aprovação&lt;/title&gt;
+    &lt;style&gt;
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            margin-top: 60px;
+            background: #f4f4f4;
+        }
+        .card {
+            background: #fff;
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 280px;
+            text-align: center;
+        }
+        input, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        button {
+            background: #ff8c69;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+        #resultado {
+            margin-top: 14px;
+            font-weight: bold;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;div class="card"&gt;
+        &lt;h2&gt;Verificar Aprovação&lt;/h2&gt;
+        &lt;input type="number" id="media" placeholder="Digite a média"&gt;
+        &lt;button onclick="verificar()"&gt;Verificar&lt;/button&gt;
+        &lt;p id="resultado"&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        function verificar() {
+            let media = Number(document.getElementById("media").value);
+            let resultado = document.getElementById("resultado");
+
+            if (media >= 7) {
+                resultado.textContent = "Aluno Aprovado";
+                resultado.style.color = "green";
+            } else if (media > 4 && media <= 6) {
+                resultado.textContent = "Aluno em Recuperação";
+                resultado.style.color = "orange";
+            } else {
+                resultado.textContent = "Aluno Reprovado";
+                resultado.style.color = "red";
+            }
+        }
+    &lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+                </div>
+                <span class="copy-feedback" id="feedback-exemplo">✅ Copiado!</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        ATIVIDADES DE FIXAÇÃO
+        ============================================================ -->
+        <div class="card" id="testes">
+            <h2>📝 Atividades de Fixação</h2>
+            <p>Responda as <strong>10 questões</strong> sobre o Verificador de Aprovação.</p>
+            <p style="margin-bottom: 15px;">Ao final, clique em <strong>"Verificar Respostas"</strong> para corrigir.</p>
+
+            <!-- ============================================================
+            GRUPO 1: HTML
+            ============================================================ -->
+
+            <!-- Q1 -->
+            <div class="question" id="q1">
+                <div class="question-text">
+                    <span class="question-number">1</span>
+                    Qual é o ID do campo de entrada (input) no exemplo?
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q1" value="A"><label>entrada</label></div>
+                    <div class="option"><input type="radio" name="q1" value="B"><label>media</label></div>
+                    <div class="option"><input type="radio" name="q1" value="C"><label>nota</label></div>
+                    <div class="option"><input type="radio" name="q1" value="D"><label>valor</label></div>
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="question" id="q2">
+                <div class="question-text">
+                    <span class="question-number">2</span>
+                    Qual é o ID do elemento que exibe o resultado no exemplo?
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q2" value="A"><label>resultado</label></div>
+                    <div class="option"><input type="radio" name="q2" value="B"><label>mensagem</label></div>
+                    <div class="option"><input type="radio" name="q2" value="C"><label>status</label></div>
+                    <div class="option"><input type="radio" name="q2" value="D"><label>saida</label></div>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="question true-false" id="q3">
+                <div class="question-text">
+                    <span class="question-number">3</span>
+                    O evento <code>onclick="verificar()"</code> no botão chama a função JavaScript <code>verificar()</code>.
+                </div>
+                <div class="options true-false">
+                    <div class="option"><input type="radio" name="q3" value="V"><label>✅ Verdadeiro</label></div>
+                    <div class="option"><input type="radio" name="q3" value="F"><label>❌ Falso</label></div>
+                </div>
+            </div>
+
+            <!-- ============================================================
+            GRUPO 2: CSS
+            ============================================================ -->
+
+            <!-- Q4 -->
+            <div class="question" id="q4">
+                <div class="question-text">
+                    <span class="question-number">4</span>
+                    Qual é a cor de fundo do botão no exemplo?
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q4" value="A"><label>#28a745 (verde)</label></div>
+                    <div class="option"><input type="radio" name="q4" value="B"><label>#ff8c69 (laranja/coral)</label></div>
+                    <div class="option"><input type="radio" name="q4" value="C"><label>#007bff (azul)</label></div>
+                    <div class="option"><input type="radio" name="q4" value="D"><label>#dc3545 (vermelho)</label></div>
+                </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="question true-false" id="q5">
+                <div class="question-text">
+                    <span class="question-number">5</span>
+                    O CSS do exemplo define que o elemento com <code>id="resultado"</code> terá a propriedade <code>font-weight: bold</code>.
+                </div>
+                <div class="options true-false">
+                    <div class="option"><input type="radio" name="q5" value="V"><label>✅ Verdadeiro</label></div>
+                    <div class="option"><input type="radio" name="q5" value="F"><label>❌ Falso</label></div>
+                </div>
+            </div>
+
+            <!-- ============================================================
+            GRUPO 3: JAVASCRIPT
+            ============================================================ -->
+
+            <!-- Q6 -->
+            <div class="question" id="q6">
+                <div class="question-text">
+                    <span class="question-number">6</span>
+                    Qual comando é usado para ler o valor digitado no input com <code>id="media"</code>?
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q6" value="A"><label>document.getElementById("media").textContent</label></div>
+                    <div class="option"><input type="radio" name="q6" value="B"><label>document.getElementById("media").value</label></div>
+                    <div class="option"><input type="radio" name="q6" value="C"><label>document.getElementById("media").innerHTML</label></div>
+                    <div class="option"><input type="radio" name="q6" value="D"><label>document.getElementById("media").style</label></div>
+                </div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="question" id="q7">
+                <div class="question-text">
+                    <span class="question-number">7</span>
+                    Qual comando é usado para alterar o texto exibido no <code>id="resultado"</code>?
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q7" value="A"><label>resultado.textContent = "texto"</label></div>
+                    <div class="option"><input type="radio" name="q7" value="B"><label>resultado.value = "texto"</label></div>
+                    <div class="option"><input type="radio" name="q7" value="C"><label>resultado.innerHTML = "texto"</label></div>
+                    <div class="option"><input type="radio" name="q7" value="D"><label>resultado.style = "texto"</label></div>
+                </div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="question" id="q8">
+                <div class="question-text">
+                    <span class="question-number">8</span>
+                    Qual condição é usada para verificar se o aluno está em recuperação?
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q8" value="A"><label>media >= 7</label></div>
+                    <div class="option"><input type="radio" name="q8" value="B"><label>media > 4 && media <= 6</label></div>
+                    <div class="option"><input type="radio" name="q8" value="C"><label>media < 4</label></div>
+                    <div class="option"><input type="radio" name="q8" value="D"><label>media == 5</label></div>
+                </div>
+            </div>
+
+            <!-- Q9 -->
+            <div class="question true-false" id="q9">
+                <div class="question-text">
+                    <span class="question-number">9</span>
+                    Se a média for 8, a função <code>verificar()</code> exibirá "Aluno Aprovado" na cor verde.
+                </div>
+                <div class="options true-false">
+                    <div class="option"><input type="radio" name="q9" value="V"><label>✅ Verdadeiro</label></div>
+                    <div class="option"><input type="radio" name="q9" value="F"><label>❌ Falso</label></div>
+                </div>
+            </div>
+
+            <!-- Q10 -->
+            <div class="question" id="q10">
+                <div class="question-text">
+                    <span class="question-number">10</span>
+                    Se a média for 3, qual será a mensagem exibida?
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q10" value="A"><label>Aluno Aprovado</label></div>
+                    <div class="option"><input type="radio" name="q10" value="B"><label>Aluno em Recuperação</label></div>
+                    <div class="option"><input type="radio" name="q10" value="C"><label>Aluno Reprovado</label></div>
+                    <div class="option"><input type="radio" name="q10" value="D"><label>Média inválida</label></div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;" class="no-print">
+                <button class="btn" onclick="corrigirQuiz()">✅ Verificar Respostas</button>
+                <button class="btn btn-secondary" onclick="limparQuiz()">🔄 Limpar respostas</button>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        RESULTADO DO QUIZ
+        ============================================================ -->
+        <div class="card result-box" id="resultadoQuiz">
+            <h2>📊 Resultado do Quiz</h2>
+            <div class="score" id="pontuacao">0 / 10</div>
+            <p style="margin: 10px 0;">Respostas corretas:</p>
+            <div id="feedback"></div>
+
+            <div style="margin-top: 20px;" class="no-print">
+                <button class="btn btn-success" onclick="window.print()">🖨️ Imprimir (PDF)</button>
+                <button class="btn btn-danger" onclick="limparQuiz()">🔄 Recomeçar</button>
+            </div>
+            <div class="highlight-box blue" style="margin-top: 15px; text-align: left;">
+                📸 <strong>IMPORTANTE:</strong> Clique em "Imprimir" para salvar o resultado em PDF.
+            </div>
+        </div>
+
+        <!-- ============================================================
+        ENTREGA
+        ============================================================ -->
+        <div class="card">
+            <h2>📤 Entrega das Atividades</h2>
+
+            <div class="entrega-box">
+                <div class="icone-grande">🚀</div>
+                <h3>Pronto para entregar?</h3>
+                <p>Após completar todas as atividades:</p>
+                <ol style="text-align: left; max-width: 500px; margin: 10px auto; line-height: 2;">
+                    <li>📁 Crie um repositório no <strong>GitHub</strong></li>
+                    <li>📤 Envie o arquivo <strong>HTML</strong> completo</li>
+                    <li>📝 Inclua um <strong>README.md</strong> com as soluções</li>
+                    <li>🔗 Compartilhe o link do repositório</li>
+                </ol>
+
+                <a href="https://github.com/new" target="_blank" class="link-github">
+                    🐱 Criar repositório no GitHub
+                </a>
+
+                <div class="highlight-box yellow" style="margin-top: 15px; text-align: left;">
+                    📤 <strong>Link para entrega:</strong>
+                    <p style="margin-top: 4px;">Cole o link do seu repositório GitHub no formulário de entrega:</p>
+                    <a href="https://forms.gle/zbUB57A4FteUDsKSA" target="_blank" style="color: #f7971e; font-weight: bold;">
+                        📝 Formulário de Entrega
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        FOOTER
+        ============================================================ -->
+        <div class="footer no-print">
+            <p>📚 Verificador de Aprovação - HTML + CSS + JS</p>
+            <p>🎯 Exemplo prático + Atividades de fixação</p>
+        </div>
+
+    </div>
+
+    <!-- ============================================================
+    BOTÃO TOPO
+    ============================================================ -->
+    <button class="btn-top no-print" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Topo</button>
+
+    <!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+    <script>
+        // ============================================================
+        // FUNÇÃO: VERIFICAR (EXEMPLO)
+        // ============================================================
+        function verificar() {
+            let media = Number(document.getElementById("media").value);
+            let resultado = document.getElementById("resultado");
+
+            if (media >= 7) {
+                resultado.textContent = "Aluno Aprovado";
+                resultado.style.color = "green";
+            } else if (media > 4 && media <= 6) {
+                resultado.textContent = "Aluno em Recuperação";
+                resultado.style.color = "orange";
+            } else {
+                resultado.textContent = "Aluno Reprovado";
+                resultado.style.color = "red";
+            }
+        }
+
+        // ============================================================
+        // FUNÇÃO: COPIAR CÓDIGO
+        // ============================================================
+        function copiarCodigo(btn, elementId) {
+            var codeElement = document.getElementById(elementId);
+            var codeText = codeElement.textContent;
+            var cleanCode = codeText.trim();
+
+            navigator.clipboard.writeText(cleanCode).then(function() {
+                var originalText = btn.textContent;
+                btn.textContent = '✅ Copiado!';
+                btn.style.background = '#218838';
+
+                var feedbackId = 'feedback-' + elementId;
+                var feedback = document.getElementById(feedbackId);
+                if (feedback) {
+                    feedback.classList.add('show');
+                    setTimeout(function() {
+                        feedback.classList.remove('show');
+                    }, 2500);
+                }
+
+                setTimeout(function() {
+                    btn.textContent = originalText;
+                    btn.style.background = '#28a745';
+                }, 2500);
+
+            }).catch(function() {
+                alert('Não foi possível copiar. Selecione o código manualmente.');
+            });
+        }
+
+        // ============================================================
+        // GABARITO DO QUIZ
+        // ============================================================
+        const gabarito = {
+            q1: 'B', // media
+            q2: 'A', // resultado
+            q3: 'V', // Verdadeiro
+            q4: 'B', // #ff8c69
+            q5: 'V', // Verdadeiro
+            q6: 'B', // document.getElementById("media").value
+            q7: 'A', // resultado.textContent
+            q8: 'B', // media > 4 && media <= 6
+            q9: 'V', // Verdadeiro
+            q10: 'C' // Aluno Reprovado
+        };
+
+        // ============================================================
+        // EXPLICAÇÕES DAS RESPOSTAS
+        // ============================================================
+        const explicacoes = {
+            q1: 'O input tem id="media", que é usado no JavaScript para ler o valor digitado.',
+            q2: 'O parágrafo que exibe o resultado tem id="resultado".',
+            q3: 'O atributo onclick="verificar()" chama a função JavaScript verificar().',
+            q4: 'O botão tem background: #ff8c69 (laranja/coral).',
+            q5: 'O CSS define #resultado { font-weight: bold; }',
+            q6: 'Usamos .value para ler o valor de um input.',
+            q7: 'Usamos .textContent para alterar o texto de um elemento.',
+            q8: 'A condição para recuperação é media > 4 && media <= 6.',
+            q9: 'Media 8 >= 7 → Aprovado, cor verde.',
+            q10: 'Media 3 < 5 → Reprovado.'
+        };
+
+        // ============================================================
+        // FUNÇÕES DO QUIZ
+        // ============================================================
+        function corrigirQuiz() {
+            let acertos = 0;
+            let feedbackHTML = '';
+            let todasRespondidas = true;
+
+            for (let [id, gab] of Object.entries(gabarito)) {
+                const selected = document.querySelector(`input[name="${id}"]:checked`);
+                const questionDiv = document.getElementById(id);
+                const options = questionDiv.querySelectorAll('.option');
+
+                if (!selected) {
+                    todasRespondidas = false;
+                    options.forEach(opt => opt.classList.add('disabled'));
+                    continue;
+                }
+
+                const resposta = selected.value;
+                const isCorrect = resposta === gab;
+
+                options.forEach(opt => {
+                    const radio = opt.querySelector('input[type="radio"]');
+                    if (radio.value === gab) {
+                        opt.classList.add('correct');
+                    } else if (radio.checked && radio.value !== gab) {
+                        opt.classList.add('wrong');
+                    }
+                    radio.disabled = true;
+                    opt.classList.add('disabled');
+                });
+
+                const num = id.replace('q', '');
+                if (isCorrect) {
+                    acertos++;
+                    feedbackHTML += `
+                        <div class="feedback-item correct">
+                            ✅ Q${num} - Correta
+                            <div class="explicacao">${explicacoes[id]}</div>
+                        </div>
+                    `;
+                } else {
+                    feedbackHTML += `
+                        <div class="feedback-item wrong">
+                            ❌ Q${num} - Incorreta
+                            <div class="explicacao">${explicacoes[id]}</div>
+                        </div>
+                    `;
+                }
+            }
+
+            if (!todasRespondidas) {
+                alert('⚠️ Responda todas as questões antes de finalizar!');
+                return;
+            }
+
+            document.getElementById('pontuacao').textContent = acertos + ' / 10';
+            document.getElementById('feedback').innerHTML = feedbackHTML;
+            document.getElementById('resultadoQuiz').classList.add('show');
+
+            document.getElementById('resultadoQuiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            let mensagem = '';
+            if (acertos === 10) {
+                mensagem = `
+                    <div class="highlight-box green" style="margin-top: 15px; text-align: left;">
+                        🎉 <strong>PARABÉNS! Você acertou todas!</strong> Excelente compreensão do Verificador de Aprovação!
+                    </div>
+                `;
+            } else if (acertos >= 7) {
+                mensagem = `
+                    <div class="highlight-box tip" style="margin-top: 15px; text-align: left;">
+                        💪 <strong>Bom trabalho!</strong> Você acertou ${acertos}/10. Revise os tópicos que errou!
+                    </div>
+                `;
+            } else if (acertos >= 5) {
+                mensagem = `
+                    <div class="highlight-box blue" style="margin-top: 15px; text-align: left;">
+                        📚 <strong>Continue praticando!</strong> Você acertou ${acertos}/10. Reveja o exemplo para fixar!
+                    </div>
+                `;
+            } else {
+                mensagem = `
+                    <div class="highlight-box red" style="margin-top: 15px; text-align: left;">
+                        📚 <strong>Que tal revisar o exemplo novamente?</strong> Você acertou ${acertos}/10. Pratique mais!
+                    </div>
+                `;
+            }
+            document.getElementById('feedback').innerHTML += mensagem;
+        }
+
+        function limparQuiz() {
+            const radios = document.querySelectorAll('input[type="radio"]');
+            radios.forEach(radio => {
+                radio.checked = false;
+                radio.disabled = false;
+            });
+
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => {
+                opt.classList.remove('correct', 'wrong', 'disabled');
+            });
+
+            document.getElementById('resultadoQuiz').classList.remove('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // CLICK NAS OPÇÕES
+        // ============================================================
+        document.querySelectorAll('.option').forEach(opt => {
+            opt.addEventListener('click', function(e) {
+                if (this.classList.contains('disabled')) return;
+                const radio = this.querySelector('input[type="radio"]');
+                if (radio) {
+                    radio.checked = true;
+                    const event = new Event('change', { bubbles: true });
+                    radio.dispatchEvent(event);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

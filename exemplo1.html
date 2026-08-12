@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Desafio 2 - Classificador de Notas (Interativo)</title>
+    <style>
+        /* ============================================================
+           ESTILOS GERAIS
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ============================================================
+           HEADER
+           ============================================================ */
+        .header {
+            background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #1a1a2e;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .badge {
+            background: rgba(0,0,0,0.1);
+            padding: 5px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* ============================================================
+           CARDS
+           ============================================================ */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: #f7971e;
+            margin-bottom: 15px;
+            border-left: 5px solid #f7971e;
+            padding-left: 15px;
+            font-size: 1.4rem;
+        }
+
+        .card h3 {
+            color: #b8860b;
+            margin: 18px 0 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .card h4 {
+            color: #2c3e50;
+            margin: 12px 0 6px 0;
+            font-size: 0.95rem;
+        }
+
+        .card p {
+            color: #2c3e50;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .card ul, .card ol {
+            color: #2c3e50;
+            line-height: 1.7;
+            margin: 8px 0 12px 25px;
+        }
+
+        .card li {
+            margin-bottom: 4px;
+        }
+
+        /* ============================================================
+           DESTAQUES
+           ============================================================ */
+        .highlight-box {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin: 8px 0;
+        }
+
+        .highlight-box.yellow {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+        }
+
+        .highlight-box.blue {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .highlight-box.green {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+
+        .highlight-box.purple {
+            background: #e8d5f5;
+            border-left: 4px solid #6f42c1;
+        }
+
+        .highlight-box.orange {
+            background: #ffe5cc;
+            border-left: 4px solid #fd7e14;
+        }
+
+        .highlight-box.tip {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .highlight-box.red {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+        }
+
+        /* ============================================================
+           CONEXÃO HTML + CSS + JS
+           ============================================================ */
+        .conexao-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+            border: 2px solid #dee2e6;
+        }
+
+        .conexao-box .html-css-js {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin: 8px 0;
+        }
+
+        .conexao-box .html-css-js .parte {
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .conexao-box .html-css-js .html {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+        }
+
+        .conexao-box .html-css-js .css {
+            background: #d1ecf1;
+            border: 2px solid #17a2b8;
+        }
+
+        .conexao-box .html-css-js .js {
+            background: #d4edda;
+            border: 2px solid #28a745;
+        }
+
+        .conexao-box .html-css-js .parte h4 {
+            margin-bottom: 4px;
+        }
+
+        .conexao-box .html-css-js .parte p {
+            font-size: 0.85rem;
+            margin-bottom: 0;
+        }
+
+        .conexao-box .html-css-js .parte code {
+            background: rgba(0,0,0,0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .conexao-box .setas {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 1.5rem;
+            color: #6c757d;
+            margin: 8px 0;
+        }
+
+        .conexao-box .setas span {
+            color: #f7971e;
+        }
+
+        .conexao-box .exemplo-conexao {
+            background: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            border: 1px solid #dee2e6;
+            margin-top: 8px;
+        }
+
+        .conexao-box .exemplo-conexao .html-tag { color: #dc3545; }
+        .conexao-box .exemplo-conexao .html-attr { color: #28a745; }
+        .conexao-box .exemplo-conexao .html-value { color: #f7971e; }
+        .conexao-box .exemplo-conexao .css-selector { color: #d63384; }
+        .conexao-box .exemplo-conexao .css-prop { color: #007bff; }
+        .conexao-box .exemplo-conexao .css-value { color: #28a745; }
+        .conexao-box .exemplo-conexao .js-keyword { color: #d63384; }
+        .conexao-box .exemplo-conexao .js-string { color: #28a745; }
+        .conexao-box .exemplo-conexao .js-function { color: #007bff; }
+        .conexao-box .exemplo-conexao .js-code { color: #6f42c1; }
+
+        .conexao-box .exemplo-conexao .destaque-html {
+            background: rgba(255, 193, 7, 0.15);
+            padding: 2px 6px;
+            border-radius: 4px;
+            border-left: 3px solid #ffc107;
+        }
+
+        .conexao-box .exemplo-conexao .destaque-css {
+            background: rgba(23, 162, 184, 0.15);
+            padding: 2px 6px;
+            border-radius: 4px;
+            border-left: 3px solid #17a2b8;
+        }
+
+        .conexao-box .exemplo-conexao .destaque-js {
+            background: rgba(40, 167, 69, 0.15);
+            padding: 2px 6px;
+            border-radius: 4px;
+            border-left: 3px solid #28a745;
+        }
+
+        /* ============================================================
+           DEMONSTRAÇÃO INTERATIVA
+           ============================================================ */
+        .demo-area {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 15px 0;
+            border: 2px solid #dee2e6;
+            text-align: center;
+        }
+
+        .demo-area .input-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .demo-area .input-group label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .demo-area .input-group input {
+            padding: 10px 16px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            width: 150px;
+            text-align: center;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .demo-area .input-group input:focus {
+            outline: none;
+            border-color: #f7971e;
+            box-shadow: 0 0 0 3px rgba(247, 151, 30, 0.2);
+        }
+
+        .demo-area .input-group input::placeholder {
+            color: #aab3cc;
+        }
+
+        /* ============================================================
+           CSS: ESTILOS DO RESULTADO - USANDO SOMENTE ID
+           ============================================================ */
+        #resultado {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: 15px;
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* CSS: Classes aplicadas via JavaScript */
+        #resultado.excelente {
+            background: #d4edda;
+            color: #28a745;
+            border: 3px solid #28a745;
+        }
+
+        #resultado.bom {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 3px solid #17a2b8;
+        }
+
+        #resultado.regular {
+            background: #fff3cd;
+            color: #856404;
+            border: 3px solid #ffc107;
+        }
+
+        #resultado.insuficiente {
+            background: #f8d7da;
+            color: #dc3545;
+            border: 3px solid #dc3545;
+        }
+
+        #resultado.aguardando {
+            background: #e9ecef;
+            color: #6c757d;
+            border: 3px dashed #dee2e6;
+        }
+
+        .demo-area .info-digitacao {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-top: 8px;
+        }
+
+        /* ============================================================
+           CÓDIGO COM BOTÕES
+           ============================================================ */
+        .code-wrapper {
+            position: relative;
+            margin: 10px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #dee2e6;
+        }
+
+        .code-wrapper .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #e9ecef;
+            padding: 6px 14px;
+            border-bottom: 1px solid #dee2e6;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .code-wrapper .code-header .code-title {
+            color: #495057;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .code-wrapper .code-header .code-actions {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .code-wrapper .code-header .code-actions button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 4px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .code-wrapper .code-header .code-actions button:hover {
+            background: #218838;
+            transform: scale(1.02);
+        }
+
+        .code-block {
+            background: #f0f0f0;
+            color: #1a1a2e;
+            padding: 15px 18px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            line-height: 1.8;
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .code-block .comment { color: #6c757d; font-style: italic; }
+        .code-block .keyword { color: #d63384; font-weight: bold; }
+        .code-block .string { color: #28a745; }
+        .code-block .function { color: #007bff; }
+        .code-block .variable { color: #6f42c1; }
+        .code-block .number { color: #fd7e14; }
+        .code-block .operator { color: #dc3545; }
+        .code-block .tag { color: #dc3545; }
+        .code-block .attribute { color: #28a745; }
+        .code-block .selector { color: #d63384; }
+        .code-block .property { color: #007bff; }
+        .code-block .value { color: #28a745; }
+
+        .copy-feedback {
+            position: absolute;
+            top: 38px;
+            right: 12px;
+            background: #28a745;
+            color: white;
+            padding: 3px 12px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .copy-feedback.show {
+            opacity: 1;
+        }
+
+        /* ============================================================
+           TABELA DE TESTES
+           ============================================================ */
+        .tabela-testes {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 0.9rem;
+        }
+
+        .tabela-testes th {
+            background: #f7971e;
+            color: #1a1a2e;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .tabela-testes td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .tabela-testes tr:hover td {
+            background: #f8f9fa;
+        }
+
+        /* ============================================================
+           BOTÕES
+           ============================================================ */
+        .btn {
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            color: #1a1a2e;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(247,151,30,0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255,255,255,0.7);
+            font-size: 12px;
+        }
+
+        .btn-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #f7971e;
+            color: #1a1a2e;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-top:hover {
+            transform: scale(1.05);
+        }
+
+        /* ============================================================
+           RESPONSIVO
+           ============================================================ */
+        @media (max-width: 768px) {
+            .card { padding: 18px; }
+            .header h1 { font-size: 1.5rem; }
+            .header { padding: 20px; }
+            .conexao-box .html-css-js { grid-template-columns: 1fr; }
+            .conexao-box .setas { flex-direction: column; align-items: center; gap: 4px; }
+            .demo-area .input-group input { width: 100px; }
+            #resultado { font-size: 1.5rem; min-height: 60px; }
+            .code-block { font-size: 0.7rem; padding: 12px; max-height: 350px; }
+            .code-wrapper .code-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .code-wrapper .code-header .code-actions {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 10px; }
+            .header h1 { font-size: 1.2rem; }
+            .badge { font-size: 0.65rem; padding: 3px 10px; }
+            .code-block { font-size: 0.6rem; padding: 10px; max-height: 250px; }
+            #resultado { font-size: 1.2rem; min-height: 50px; }
+            .conexao-box .exemplo-conexao { font-size: 0.75rem; }
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            .card { break-inside: avoid; page-break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+            .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            body { background: white !important; padding: 10px !important; }
+            .container { max-width: 100% !important; }
+            .btn-top { display: none !important; }
+            .conexao-box { border: 1px solid #ddd; }
+            .conexao-box .html-css-js .parte { border: 1px solid #ddd; }
+            .code-block { background: #f5f5f5; color: #1a1a2e; }
+            .code-block .comment { color: #6c757d; }
+            .code-block .keyword { color: #d63384; }
+            .code-block .string { color: #28a745; }
+            .code-block .function { color: #007bff; }
+            .code-block .variable { color: #6f42c1; }
+            .code-block .number { color: #fd7e14; }
+            .code-block .operator { color: #dc3545; }
+            .code-block .tag { color: #dc3545; }
+            .code-block .attribute { color: #28a745; }
+            .code-block .selector { color: #d63384; }
+            .code-block .property { color: #007bff; }
+            .code-block .value { color: #28a745; }
+            .code-wrapper .code-header .code-actions button { display: none !important; }
+            .code-wrapper .code-header .code-title { color: #333; }
+            .demo-area { border: 1px solid #ddd; }
+            #resultado { border: 1px solid #ddd !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ============================================================
+        HEADER
+        ============================================================ -->
+        <div class="header">
+            <h1>📚 Desafio 2 - Classificador de Notas</h1>
+            <p>Interativo - Digite uma nota e veja a classificação em tempo real</p>
+            <div class="badge-group">
+                <span class="badge">📖 Explicação didática</span>
+                <span class="badge">🔗 HTML + CSS + JS</span>
+                <span class="badge">⚡ oninput em tempo real</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        DEMONSTRAÇÃO INTERATIVA
+        ============================================================ -->
+        <div class="card">
+            <h2>🎯 Demonstração Interativa</h2>
+
+            <div class="demo-area">
+                <div class="input-group">
+                    <label for="notaInput">📝 Digite uma nota:</label>
+                    <input type="number" id="notaInput" placeholder="0 a 10" min="0" max="10" step="0.1" value="6" oninput="classificarNota()">
+                </div>
+
+                <div id="resultado" class="aguardando">
+                    Aguardando digitação...
+                </div>
+
+                <div class="info-digitacao">
+                    💡 Digite um número de <strong>0 a 10</strong> para ver a classificação em tempo real
+                </div>
+            </div>
+
+            <div class="highlight-box yellow">
+                💡 <strong>Como funciona?</strong> O evento <code>oninput</code> no campo de texto chama a função <code>classificarNota()</code> a cada tecla digitada, atualizando a classificação instantaneamente!
+            </div>
+        </div>
+
+        <!-- ============================================================
+        CONEXÃO HTML + CSS + JS - DEFINITIVAMENTE CONSISTENTE
+        ============================================================ -->
+        <div class="card">
+            <h2>🔗 Como HTML, CSS e JS se conectam?</h2>
+
+            <div class="conexao-box">
+                <h3 style="color: #b8860b; margin-bottom: 8px;">A Tríade da Web</h3>
+
+                <div class="html-css-js">
+                    <div class="parte html">
+                        <h4 style="color: #b8860b;">🏗️ HTML</h4>
+                        <p><strong>Estrutura</strong> da página</p>
+                        <p>Define <strong>o que</strong> será exibido</p>
+                        <p>🔑 <code>id="resultado"</code> → conecta com CSS e JS</p>
+                        <p>⚡ <code>oninput="classificarNota()"</code> → conecta com JS</p>
+                    </div>
+                    <div class="parte css">
+                        <h4 style="color: #138496;">🎨 CSS</h4>
+                        <p><strong>Aparência</strong> da página</p>
+                        <p>Define <strong>como</strong> será exibido</p>
+                        <p>🎯 <code>#resultado.excelente</code> → fundo verde</p>
+                        <p>🎯 <code>#resultado.aguardando</code> → fundo cinza</p>
+                    </div>
+                    <div class="parte js">
+                        <h4 style="color: #1e7e34;">⚡ JavaScript</h4>
+                        <p><strong>Comportamento</strong> da página</p>
+                        <p>Define <strong>o que acontece</strong></p>
+                        <p>🔌 <code>getElementById("resultado")</code> → busca elemento</p>
+                        <p>🔌 <code>className = "excelente"</code> → aplica classe CSS</p>
+                    </div>
+                </div>
+
+                <div class="setas">
+                    <span>HTML</span> <span>⬇️ ⬆️</span> <span>CSS</span> <span>⬇️ ⬆️</span> <span>JavaScript</span>
+                </div>
+
+                <div class="exemplo-conexao">
+                    <span class="comment">// EXEMPLO PRÁTICO DA CONEXÃO</span>
+
+                    <span class="destaque-html"><span class="html-tag">&lt;div</span> <span class="html-attr">id</span>=<span class="html-value">"resultado"</span><span class="html-tag">&gt;</span>Aguardando...<span class="html-tag">&lt;/div&gt;</span></span>
+                    <span style="color:#6c757d;"> ← HTML: div com ID resultado</span>
+
+                    <span class="destaque-css"><span class="css-selector">#resultado.excelente</span> { <span class="css-prop">background</span>: <span class="css-value">#d4edda</span>; }</span>
+                    <span style="color:#6c757d;"> ← CSS: estiliza #resultado com classe .excelente</span>
+
+                    <span class="destaque-js"><span class="js-keyword">let</span> resultado <span class="js-code">=</span> <span class="js-function">document</span>.<span class="js-function">getElementById</span>(<span class="js-string">"resultado"</span>);</span>
+                    <span style="color:#6c757d;"> ← JS: busca o elemento pelo ID</span>
+
+                    <span class="destaque-js">resultado.<span class="js-code">className</span> <span class="js-code">=</span> <span class="js-string">"excelente"</span>;</span>
+                    <span style="color:#6c757d;"> ← JS: aplica a classe CSS</span>
+
+                    <span class="destaque-js">resultado.<span class="js-code">textContent</span> <span class="js-code">=</span> <span class="js-string">"🌟 Excelente"</span>;</span>
+                    <span style="color:#6c757d;"> ← JS: altera o texto no HTML</span>
+                </div>
+
+                <div class="highlight-box yellow" style="margin-top: 10px;">
+                    💡 <strong>O ID é a chave!</strong> O <code>id="resultado"</code> no HTML conecta com o CSS (<code>#resultado</code>) e com o JS (<code>getElementById("resultado")</code>).
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        FLUXO DA LÓGICA
+        ============================================================ -->
+        <div class="card">
+            <h2>📊 Fluxo da Lógica de Classificação</h2>
+
+            <div style="background:#f8f9fa; border-radius:12px; padding:16px; border:1px solid #dee2e6;">
+                <div style="font-family: monospace; font-size:0.9rem; line-height:2;">
+                    <span style="color:#d63384; font-weight:bold;">if</span> (nota <span style="color:#dc3545;">>=</span> <span style="color:#fd7e14;">9</span>) → <span style="color:#28a745;">"🌟 Excelente"</span> + classe <span style="color:#007bff;">.excelente</span><br>
+                    <span style="color:#d63384; font-weight:bold;">else if</span> (nota <span style="color:#dc3545;">>=</span> <span style="color:#fd7e14;">7</span>) → <span style="color:#28a745;">"✅ Bom"</span> + classe <span style="color:#007bff;">.bom</span><br>
+                    <span style="color:#d63384; font-weight:bold;">else if</span> (nota <span style="color:#dc3545;">>=</span> <span style="color:#fd7e14;">5</span>) → <span style="color:#28a745;">"📚 Regular"</span> + classe <span style="color:#007bff;">.regular</span><br>
+                    <span style="color:#d63384; font-weight:bold;">else</span> → <span style="color:#dc3545;">"❌ Insuficiente"</span> + classe <span style="color:#007bff;">.insuficiente</span>
+                </div>
+            </div>
+
+            <div class="highlight-box green" style="margin-top: 10px;">
+                💡 <strong>Como funciona a lógica:</strong> A primeira condição verdadeira é executada. Por exemplo, se nota = 8, a condição <code>nota >= 7</code> é verdadeira, então classifica como "Bom" e para por ali.
+            </div>
+        </div>
+
+        <!-- ============================================================
+        CÓDIGO COMPLETO
+        ============================================================ -->
+        <div class="card">
+            <h2>✏️ Código Completo da Demonstração</h2>
+
+            <div class="code-wrapper">
+                <div class="code-header">
+                    <span class="code-title">📄 desafio2-interativo.html</span>
+                    <div class="code-actions">
+                        <button class="copy-btn" id="btnCopiar" onclick="copiarCodigo(this, 'codigo-demo')">📋 Copiar</button>
+                    </div>
+                </div>
+                <div class="code-block" id="codigo-demo">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Classificador de Notas&lt;/title&gt;
+    &lt;style&gt;
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f0f0f0;
+            margin: 0;
+        }
+        .caixa {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 { color: #1a1a2e; }
+        .info { font-size: 1.1rem; color: #2c3e50; }
+
+        /* ============================================================
+           CSS: ESTILOS USANDO ID + CLASSES
+           O ID #resultado conecta com HTML e JS
+           As classes .excelente, .bom, etc. são aplicadas via JS
+           ============================================================ */
+        #resultado {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: 15px;
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #resultado.excelente { background: #d4edda; color: #28a745; border: 3px solid #28a745; }
+        #resultado.bom { background: #d1ecf1; color: #0c5460; border: 3px solid #17a2b8; }
+        #resultado.regular { background: #fff3cd; color: #856404; border: 3px solid #ffc107; }
+        #resultado.insuficiente { background: #f8d7da; color: #dc3545; border: 3px solid #dc3545; }
+        #resultado.aguardando { background: #e9ecef; color: #6c757d; border: 3px dashed #dee2e6; }
+
+        input {
+            padding: 10px 16px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            width: 150px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #f7971e;
+            box-shadow: 0 0 0 3px rgba(247,151,30,0.2);
+        }
+        .dica {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-top: 8px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="caixa"&gt;
+        &lt;h1&gt;📊 Classificador de Notas&lt;/h1&gt;
+        &lt;p class="info"&gt;Digite uma nota de 0 a 10&lt;/p&gt;
+
+        &lt;!-- ============================================================
+        HTML: Estrutura da página
+        id="notaInput" → conecta com o JavaScript via getElementById
+        oninput="classificar()" → chama a função a cada tecla digitada
+        id="resultado" → conecta com o CSS (#resultado) e com o JavaScript
+        ============================================================ --&gt;
+        &lt;input type="number" id="notaInput" placeholder="0 a 10" min="0" max="10" step="0.1" oninput="classificar()"&gt;
+
+        &lt;div id="resultado" class="aguardando"&gt;Aguardando digitação...&lt;/div&gt;
+
+        &lt;p class="dica"&gt;💡 Digite um número para ver a classificação em tempo real&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        // ============================================================
+        // JAVASCRIPT: Lógica da classificação
+        // document.getElementById("notaInput") → busca o input
+        // document.getElementById("resultado") → busca o elemento de resultado
+        // className → aplica a classe CSS correspondente
+        // textContent → altera o texto exibido
+        // ============================================================
+
+        function classificar() {
+            let input = document.getElementById("notaInput");
+            let resultado = document.getElementById("resultado");
+
+            let nota = parseFloat(input.value);
+
+            if (isNaN(nota) || nota < 0 || nota > 10) {
+                resultado.textContent = "⚠️ Digite um número válido (0 a 10)";
+                resultado.className = "aguardando";
+                return;
+            }
+
+            // ⬇️ LÓGICA DE CLASSIFICAÇÃO ⬇️
+            if (nota >= 9) {
+                resultado.textContent = "🌟 Excelente";
+                resultado.className = "excelente"; // Aplica classe CSS
+            } else if (nota >= 7) {
+                resultado.textContent = "✅ Bom";
+                resultado.className = "bom"; // Aplica classe CSS
+            } else if (nota >= 5) {
+                resultado.textContent = "📚 Regular";
+                resultado.className = "regular"; // Aplica classe CSS
+            } else {
+                resultado.textContent = "❌ Insuficiente";
+                resultado.className = "insuficiente"; // Aplica classe CSS
+            }
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                </div>
+                <span class="copy-feedback" id="feedback-demo">✅ Copiado!</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        TABELA DE TESTES
+        ============================================================ -->
+        <div class="card">
+            <h2>📊 Tabela de Testes - Saídas Esperadas</h2>
+
+            <table class="tabela-testes">
+                <thead>
+                    <tr>
+                        <th>Nota</th>
+                        <th>Condição</th>
+                        <th>Texto</th>
+                        <th>Classe CSS</th>
+                        <th>Cor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>9.5</strong></td>
+                        <td>9.5 >= 9 → <span style="color:#28a745;">true</span></td>
+                        <td><span style="color:#28a745;">🌟 Excelente</span></td>
+                        <td><code>.excelente</code></td>
+                        <td><span style="background:#d4edda; padding:2px 10px; border-radius:4px;">🟢 Verde</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>8</strong></td>
+                        <td>8 >= 7 → <span style="color:#28a745;">true</span></td>
+                        <td><span style="color:#0c5460;">✅ Bom</span></td>
+                        <td><code>.bom</code></td>
+                        <td><span style="background:#d1ecf1; padding:2px 10px; border-radius:4px;">🔵 Azul</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>6</strong></td>
+                        <td>6 >= 5 → <span style="color:#28a745;">true</span></td>
+                        <td><span style="color:#856404;">📚 Regular</span></td>
+                        <td><code>.regular</code></td>
+                        <td><span style="background:#fff3cd; padding:2px 10px; border-radius:4px;">🟡 Amarelo</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>3</strong></td>
+                        <td>3 >= 5 → <span style="color:#dc3545;">false</span></td>
+                        <td><span style="color:#dc3545;">❌ Insuficiente</span></td>
+                        <td><code>.insuficiente</code></td>
+                        <td><span style="background:#f8d7da; padding:2px 10px; border-radius:4px;">🔴 Vermelho</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight-box tip">
+                💡 <strong>Observe:</strong> A primeira condição verdadeira é executada. Nota 8 entra no <code>else if (nota >= 7)</code> e não chega a verificar <code>nota >= 5</code>.
+            </div>
+        </div>
+
+        <!-- ============================================================
+        RESUMO DA CONEXÃO
+        ============================================================ -->
+        <div class="card">
+            <h2>📊 Resumo: Como HTML, CSS e JS se Comunicam</h2>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:15px; margin:15px 0;">
+                <div style="background:#fff3cd; padding:15px; border-radius:12px;">
+                    <h4 style="color:#b8860b;">⬇️ HTML → CSS</h4>
+                    <ul style="color:#2c3e50; margin:8px 0 0 18px; line-height:1.7;">
+                        <li><strong>id="resultado"</strong> → <code>#resultado { ... }</code></li>
+                        <li><strong>class="excelente"</strong> → <code>.excelente { ... }</code></li>
+                    </ul>
+                </div>
+
+                <div style="background:#d1ecf1; padding:15px; border-radius:12px;">
+                    <h4 style="color:#138496;">⬇️ HTML → JavaScript</h4>
+                    <ul style="color:#2c3e50; margin:8px 0 0 18px; line-height:1.7;">
+                        <li><strong>id="notaInput"</strong> → <code>getElementById("notaInput")</code></li>
+                        <li><strong>oninput="classificar()"</strong> → Executa a função</li>
+                    </ul>
+                </div>
+
+                <div style="background:#d4edda; padding:15px; border-radius:12px;">
+                    <h4 style="color:#1e7e34;">⬇️ JavaScript → CSS</h4>
+                    <ul style="color:#2c3e50; margin:8px 0 0 18px; line-height:1.7;">
+                        <li><strong>elemento.className</strong> = "excelente"</li>
+                        <li><strong>elemento.textContent</strong> = "🌟 Excelente"</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight-box purple">
+                🔄 <strong>Ciclo Completo:</strong> HTML define a estrutura com <strong>ID e evento</strong> → CSS define a aparência com <strong>#id + classe</strong> → JavaScript <strong>busca o elemento</strong> e aplica a classe e o texto em tempo real!
+            </div>
+
+            <div class="highlight-box yellow" style="margin-top:10px;">
+                💡 <strong>Evento oninput:</strong> O evento <code>oninput</code> é disparado <strong>a cada tecla digitada</strong>, permitindo que a classificação seja atualizada instantaneamente sem precisar clicar em nenhum botão!
+            </div>
+        </div>
+
+        <!-- ============================================================
+        FOOTER
+        ============================================================ -->
+        <div class="footer no-print">
+            <p>📚 Desafio 2 - Classificador de Notas | HTML + CSS + JS Interativo</p>
+            <p>🎯 Entenda a conexão entre as três tecnologias com evento oninput</p>
+        </div>
+
+    </div>
+
+    <!-- ============================================================
+    BOTÃO TOPO
+    ============================================================ -->
+    <button class="btn-top no-print" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Topo</button>
+
+    <!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+    <script>
+        // ============================================================
+        // FUNÇÃO: COPIAR CÓDIGO COM FEEDBACK VISUAL
+        // ============================================================
+        function copiarCodigo(btn, elementId) {
+            var codeElement = document.getElementById(elementId);
+            var codeText = codeElement.textContent;
+            var cleanCode = codeText.trim();
+
+            navigator.clipboard.writeText(cleanCode).then(function() {
+                var originalText = btn.textContent;
+                btn.textContent = '✅ Copiado!';
+                btn.style.background = '#218838';
+
+                var feedback = document.getElementById('feedback-demo');
+                if (feedback) {
+                    feedback.classList.add('show');
+                    setTimeout(function() {
+                        feedback.classList.remove('show');
+                    }, 2500);
+                }
+
+                setTimeout(function() {
+                    btn.textContent = originalText;
+                    btn.style.background = '#28a745';
+                }, 2500);
+
+            }).catch(function() {
+                alert('Não foi possível copiar. Selecione o código manualmente.');
+            });
+        }
+
+        // ============================================================
+        // FUNÇÃO: CLASSIFICAR NOTA (DEMONSTRAÇÃO INTERATIVA)
+        // ============================================================
+        function classificarNota() {
+            var input = document.getElementById('notaInput');
+            var resultado = document.getElementById('resultado');
+
+            var nota = parseFloat(input.value);
+
+            if (isNaN(nota) || nota < 0 || nota > 10) {
+                resultado.textContent = '⚠️ Digite um número válido (0 a 10)';
+                resultado.className = 'aguardando';
+                return;
+            }
+
+            if (nota >= 9) {
+                resultado.textContent = '🌟 Excelente';
+                resultado.className = 'excelente';
+            } else if (nota >= 7) {
+                resultado.textContent = '✅ Bom';
+                resultado.className = 'bom';
+            } else if (nota >= 5) {
+                resultado.textContent = '📚 Regular';
+                resultado.className = 'regular';
+            } else {
+                resultado.textContent = '❌ Insuficiente';
+                resultado.className = 'insuficiente';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            classificarNota();
+        });
+    </script>
+
+</body>
+</html>
